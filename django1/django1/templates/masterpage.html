@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub - Course Booking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+<link href="{% static 'css/mycss.css' %}" rel="stylesheet">
+</head>
+
+<body>
+{% block menu%}
+<!-- Navigation Menu -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">Student Assignment Assistant</a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>               
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about/">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact/">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register/">Register</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/login/">Login</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<!-- Title Section -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+     
+    </div>
+
+</section>
+{% endblock %}
+
+
+{% block content %}
+<!--Home page -->
+<section class="container py-5" id="about">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+            <h2 class="section-title"></h2>
+
+            <p class="mt-3" style="font-size: 30px;">
+Welcome to Student Assignment Assistant. your smart academic companion!
+Manage your assignments, access study materials, submit your work online, and track your academic progress through one simple and user-friendly platform.
+Learn Better. Work Smarter. Achieve More.
+            </p>
+
+           
+        </div>
+
+        <div class="col-md-6">
+
+            <img src="{% static 'images/assignment.png' %}"
+                style="width: 800px; height:200px" class="img-fluid rounded">
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}
+
+
+{% block footer %}
+<!-- Footer -->
+<footer class="text-center">
+
+    <p class="mb-0">
+        © 2026 LearnHub. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
+{% endblock %}
