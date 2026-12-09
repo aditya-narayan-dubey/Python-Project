@@ -3,7 +3,6 @@
 {% block content %}
 <!-- Login Form -->
 <section class="container py-5" id="booking">
-
     <div class="row justify-content-center">
 
         <div class="col-md-7">
@@ -13,25 +12,26 @@
                 <h2 class="text-center section-title">
                     Login Form
                 </h2>
-
-                <form>
-
-
+                {{ msg }}
+                <form method="post">   
+                    {% csrf_token %}
                     <div class="mb-3">
                         <label class="form-label">Email Address</label>
                         <input type="email" class="form-control"
-                               placeholder="Enter email" required>
+                name="emailid" id="emailid"
+                   placeholder="Enter email" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Password</label>
                         <input type="password" class="form-control"
+                        name="pwd" id="pwd" maxlength="13"
                                placeholder="Enter Password" required>
                     </div>
                    
 
                     <button type="submit"
                             class="btn btn-primary w-100">
-                        login
+                       login
                     </button>
 
                 </form>
