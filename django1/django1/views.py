@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from . import models
-
+from django.contrib.auth import logout
 
 def home(request):
     return render(request, "masterpage.html")
@@ -76,3 +76,7 @@ def adminhome(request):
         "role": role,
         "emailid": emailid
     })
+
+def logout1(request):
+    logout(request)
+    return redirect("http://127.0.0.1:8000/")

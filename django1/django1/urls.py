@@ -27,4 +27,5 @@ urlpatterns = [
     path('contact/',views.contact),
     path('login/',views.login),
     path('adminhome/',views.adminhome),
+    path('logout1/',views.logout1),
 ]

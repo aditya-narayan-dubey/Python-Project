@@ -1,5 +1,55 @@
 {% extends 'masterpage.html' %}
 {% load static %}
+{% block menu%}
+<!-- Navigation Menu -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">Student Assignment Assistant</a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/adminhome/">Home</a>
+                </li>               
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Student List</a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/logout1/">Logout</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<!-- Title Section -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+     
+    </div>
+
+</section>
+{% endblock %}
+
 {% block content %}
 <!-- Admin Home Page -->
 <section class="container py-5" id="booking">
