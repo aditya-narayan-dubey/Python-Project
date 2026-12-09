@@ -1,5 +1,5 @@
 #write your program logics here 
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 #for call models
 from . import models
 
@@ -35,7 +35,25 @@ def login(request):
      res=models.mstuser1.objects.filter(emailid=emailid,pwd=pwd)
      if(len(res)>0):
         msg="login success"
+        role=res[0].role
+        role=res[0].name
+
+        request.session["role"]=role
+        request.session["emailid"]=emailid
+        request.session["name"]=name
+
+
+        if(role=="admin"):
+            return redirect("/adminhome/")
+
+
      else:
        msg="Invalid emailid and password"    
      return render(request,"login.html",{"msg":msg})  
        
+       def adminhome(request):
+        
+        emailid=request.session.get("emailid")
+        role=request.session.get("role")
+
+        return render(request,"adminhome.html", {"role":role})
