@@ -1,0 +1,93 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Assignment Form -->
+<section class="container py-5" id="booking">
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Assignment Form
+                </h2>
+
+                {{ msg }}
+
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- Assignment Number -->
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Number</label>
+                        <input type="text" class="form-control"
+                               placeholder="Automatically Generated"
+                               disabled>
+                    </div>
+
+                    <!-- Assignment Title -->
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Title</label>
+                        <input type="text" class="form-control"
+                               name="assigntitle" id="assigntitle"
+                               maxlength="25"
+                               placeholder="Enter Assignment Title"
+                               required>
+                    </div>
+
+                    <!-- Submission Date -->
+                    <div class="mb-3">
+                        <label class="form-label">Submission Date</label>
+                        <input type="date" class="form-control"
+                               name="submitdate" id="submitdate"
+                               required>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control"
+                               name="emailid" id="emailid"
+                               maxlength="50"
+                               placeholder="Enter Email Address"
+                               required>
+                    </div>
+
+                    <!-- Assignment File -->
+                    <div class="mb-3">
+                        <label class="form-label">Assignment File</label>
+                        <input type="file" class="form-control"
+                               name="filename" id="filename"
+                               required>
+                    </div>
+
+                    <!-- Assignment Status -->
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select"
+                                name="status1" id="status1" required>
+
+                            <option value="Pending">Pending</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Submit Assignment
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
