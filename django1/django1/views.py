@@ -2,6 +2,8 @@
 from django.shortcuts import render, redirect
 from . import models
 from django.contrib.auth import logout
+from django.core.files.storage import FileSystemStorage
+import datetime
 
 
 def home(request):
@@ -49,8 +51,6 @@ def login(request):
         )
 
         if len(res) > 0:
-            msg = "Login success"
-
             role = res[0].role
             name = res[0].name
 
@@ -64,7 +64,6 @@ def login(request):
                 return redirect("/studenthome/")
             else:
                 return redirect("/")
-
         else:
             msg = "Invalid emailid and password"
 
@@ -116,4 +115,60 @@ def studenthome(request):
         "role": role,
         "emailid": emailid,
         "name": name
+    })
+
+
+def addassignment(request):
+    role = request.session.get("role")
+    emailid = request.session.get("emailid")
+
+    if role != "student" or not emailid:
+        return redirect("/login/")
+
+    submitdate = datetime.date.today()
+
+    context = {
+        "msg": "",
+        "emailid": emailid,
+        "submitdate": submitdate
+    }
+
+    if request.method == "GET":
+        return render(request, "addassignment.html", context)
+
+    else:
+        assigntitle = request.POST.get("assigntitle", "").strip()
+        filename = request.FILES.get("filename")
+
+        if not assigntitle or len(assigntitle) > 25 or not filename:
+            context["msg"] = "Please enter a valid title and select a file"
+            return render(request, "addassignment.html", context)
+
+        fs = FileSystemStorage()
+        filename = fs.save(filename.name, filename, max_length=50)
+
+        res = models.assignment(
+            assigntitle=assigntitle,
+            submitdate=submitdate,
+            emailid=emailid,
+            filename=filename,
+            status1="pending"
+        )
+
+        res.save()
+
+        context["msg"] = "Assignment uploaded successfully"
+
+        return render(request, "addassignment.html", context)
+
+def assignmentlist(request):
+    role = request.session.get("role")
+
+    if role != "admin":
+        return redirect("/login/")
+
+    result = models.assignment.objects.all()
+
+    return render(request, "assignmentlist.html", {
+        "result": result
     })

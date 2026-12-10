@@ -1,8 +1,8 @@
-{% extends 'masterpage.html' %}
+{% extends 'studenthome.html' %}
 {% load static %}
+
 {% block content %}
 
-<!-- Assignment Form -->
 <section class="container py-5" id="booking">
     <div class="row justify-content-center">
 
@@ -14,7 +14,11 @@
                     Assignment Form
                 </h2>
 
-                {{ msg }}
+                {% if msg %}
+                    <div class="alert alert-info">
+                        {{ msg }}
+                    </div>
+                {% endif %}
 
                 <form method="post" enctype="multipart/form-data">
 
@@ -23,6 +27,7 @@
                     <!-- Assignment Number -->
                     <div class="mb-3">
                         <label class="form-label">Assignment Number</label>
+
                         <input type="text" class="form-control"
                                placeholder="Automatically Generated"
                                disabled>
@@ -31,8 +36,10 @@
                     <!-- Assignment Title -->
                     <div class="mb-3">
                         <label class="form-label">Assignment Title</label>
+
                         <input type="text" class="form-control"
-                               name="assigntitle" id="assigntitle"
+                               name="assigntitle"
+                               id="assigntitle"
                                maxlength="25"
                                placeholder="Enter Assignment Title"
                                required>
@@ -41,41 +48,41 @@
                     <!-- Submission Date -->
                     <div class="mb-3">
                         <label class="form-label">Submission Date</label>
+
                         <input type="date" class="form-control"
-                               name="submitdate" id="submitdate"
-                               required>
+                               name="submitdate"
+                               value="{{ submitdate|date:'Y-m-d' }}"
+                               readonly>
                     </div>
 
                     <!-- Email Address -->
                     <div class="mb-3">
                         <label class="form-label">Email Address</label>
+
                         <input type="email" class="form-control"
-                               name="emailid" id="emailid"
-                               maxlength="50"
-                               placeholder="Enter Email Address"
-                               required>
+                               name="emailid"
+                               value="{{ emailid }}"
+                               readonly>
                     </div>
 
                     <!-- Assignment File -->
                     <div class="mb-3">
                         <label class="form-label">Assignment File</label>
+
                         <input type="file" class="form-control"
-                               name="filename" id="filename"
+                               name="filename"
+                               id="filename"
                                required>
                     </div>
 
                     <!-- Assignment Status -->
                     <div class="mb-3">
                         <label class="form-label">Status</label>
-                        <select class="form-select"
-                                name="status1" id="status1" required>
 
-                            <option value="Pending">Pending</option>
-                            <option value="Submitted">Submitted</option>
-                            <option value="Approved">Approved</option>
-                            <option value="Rejected">Rejected</option>
-
-                        </select>
+                        <input type="text" class="form-control"
+                               name="status1"
+                               value="Pending"
+                               readonly>
                     </div>
 
                     <button type="submit"

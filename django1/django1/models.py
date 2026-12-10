@@ -16,3 +16,6 @@ class assignment(models.Model):
     emailid = models.CharField(max_length=50)
     filename = models.CharField(max_length=50)
     status1 = models.CharField(max_length=15)
+
+    #python manage.py makemigrations
+    #python manage.py migrate

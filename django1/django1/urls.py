@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 from . import views
 
 urlpatterns = [
@@ -29,4 +31,13 @@ urlpatterns = [
     path('logout1/', views.logout1),
     path('studentslist/', views.studentlist),
     path('studenthome/', views.studenthome),
+    path('addassignment/', views.addassignment),
+    path('assignmentlist/', views.assignmentlist),
 ]
+
+# Media files configuration
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
