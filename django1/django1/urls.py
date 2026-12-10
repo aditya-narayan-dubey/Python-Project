@@ -16,16 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-#for connect view to url
 from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.home),
-    path('about/',views.about),
-    path('register/',views.register),
-    path('contact/',views.contact),
-    path('login/',views.login),
-    path('adminhome/',views.adminhome),
-    path('logout1/',views.logout1),
+    path('', views.home),
+    path('about/', views.about),
+    path('register/', views.register),
+    path('contact/', views.contact),
+    path('login/', views.login),
+    path('adminhome/', views.adminhome),
+    path('logout1/', views.logout1),
+    path('studentslist/', views.studentlist),
+    path('studenthome/', views.studenthome),
 ]

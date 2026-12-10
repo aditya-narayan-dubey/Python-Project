@@ -1,6 +1,8 @@
+
 from django.shortcuts import render, redirect
 from . import models
 from django.contrib.auth import logout
+
 
 def home(request):
     return render(request, "masterpage.html")
@@ -58,6 +60,10 @@ def login(request):
 
             if role == "admin":
                 return redirect("/adminhome/")
+            elif role == "student":
+                return redirect("/studenthome/")
+            else:
+                return redirect("/")
 
         else:
             msg = "Invalid emailid and password"
@@ -68,15 +74,46 @@ def login(request):
 def adminhome(request):
     emailid = request.session.get("emailid")
     role = request.session.get("role")
+    name = request.session.get("name")
 
     if role != "admin":
         return redirect("/login/")
 
     return render(request, "adminhome.html", {
         "role": role,
-        "emailid": emailid
+        "emailid": emailid,
+        "name": name
     })
+
 
 def logout1(request):
     logout(request)
-    return redirect("http://127.0.0.1:8000/")
+    return redirect("/")
+
+
+def studentlist(request):
+    role = request.session.get("role")
+
+    if role != "admin":
+        return redirect("/login/")
+
+    result = models.mstuser1.objects.filter(role="student")
+
+    return render(request, "studentslist.html", {
+        "result": result
+    })
+
+
+def studenthome(request):
+    emailid = request.session.get("emailid")
+    role = request.session.get("role")
+    name = request.session.get("name")
+
+    if role != "student":
+        return redirect("/login/")
+
+    return render(request, "studenthome.html", {
+        "role": role,
+        "emailid": emailid,
+        "name": name
+    })
