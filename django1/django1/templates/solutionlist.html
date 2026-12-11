@@ -1,0 +1,97 @@
+
+{% extends 'adminhome.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="container py-5" id="booking">
+    <div class="row justify-content-center">
+
+        <div class="col-md-12">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Solution List
+                </h2>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped table-hover">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Solution No.</th>
+                                <th>Assignment Title</th>
+                                <th>Student Email</th>
+                                <th>Submission Date</th>
+                                <th>Solution</th>
+                                <th>File</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for x in result %}
+
+                            <tr>
+                                <td>{{ x.solutionno }}</td>
+                                <td>{{ x.assignment.assigntitle }}</td>
+                                <td>{{ x.emailid }}</td>
+                                <td>{{ x.submitdate }}</td>
+                                <td>{{ x.solutiontext }}</td>
+
+                                <td>
+                                    {% if x.filename %}
+
+                                    <a href="{{ x.filename.url }}"
+                                       class="btn btn-primary btn-sm"
+                                       target="_blank"
+                                       rel="noopener">
+                                        View
+                                    </a>
+
+                                    <a href="{{ x.filename.url }}"
+                                       class="btn btn-success btn-sm"
+                                       download>
+                                        Download
+                                    </a>
+
+                                    {% else %}
+
+                                    No File Available
+
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        {{ x.status1|title }}
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    No solutions submitted yet
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
