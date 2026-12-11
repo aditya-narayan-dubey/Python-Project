@@ -1,0 +1,211 @@
+
+{% extends 'studenthome.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="container py-5" id="booking">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Submit Solution
+                </h2>
+
+                {% if msg %}
+                    <div class="alert alert-info">
+                        {{ msg }}
+                    </div>
+                {% endif %}
+
+                <form method="post"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- Assignment Selection -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Select Assignment
+                        </label>
+
+                        <select name="assignmentno"
+                                class="form-select" required>
+
+                            <option value="">
+                                Select Assignment
+                            </option>
+
+                            {% for x in result %}
+
+                            <option value="{{ x.assignmentno }}">
+                                {{ x.assignmentno }} -
+                                {{ x.assigntitle }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Student Email -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               value="{{ emailid }}"
+                               readonly>
+
+                    </div>
+
+                    <!-- Solution Text -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Write Your Solution
+                        </label>
+
+                        <textarea name="solutiontext"
+                                  class="form-control"
+                                  rows="6"
+                                  placeholder="Enter your solution">
+                        </textarea>
+
+                    </div>
+
+                    <!-- Solution File -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Upload Solution File
+                        </label>
+
+                        <input type="file"
+                               name="filename"
+                               class="form-control">
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Submit Solution
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Submitted Solutions List -->
+
+    <div class="card shadow p-4 mt-5">
+
+        <h2 class="text-center section-title">
+            My Submitted Solutions
+        </h2>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered
+                          table-striped table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Solution No.</th>
+                        <th>Assignment Title</th>
+                        <th>Submission Date</th>
+                        <th>Solution</th>
+                        <th>File</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for x in solutions %}
+
+                    <tr>
+
+                        <td>{{ x.solutionno }}</td>
+
+                        <td>
+                            {{ x.assignment.assigntitle }}
+                        </td>
+
+                        <td>{{ x.submitdate }}</td>
+
+                        <td>{{ x.solutiontext }}</td>
+
+                        <td>
+
+                            {% if x.filename %}
+
+                            <a href="{{ x.filename.url }}"
+                               class="btn btn-primary btn-sm"
+                               target="_blank"
+                               rel="noopener">
+                                View
+                            </a>
+
+                            <a href="{{ x.filename.url }}"
+                               class="btn btn-success btn-sm"
+                               download>
+                                Download
+                            </a>
+
+                            {% else %}
+
+                                No File
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+                                {{ x.status1|title }}
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No solutions submitted
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

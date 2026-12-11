@@ -33,6 +33,9 @@ urlpatterns = [
     path('studenthome/', views.studenthome),
     path('addassignment/', views.addassignment),
     path('assignmentlist/', views.assignmentlist),
+    path('pendinglist/', views.pendinglist),
+    path('solution/', views.solution),
+
 ]
 
 # Media files configuration

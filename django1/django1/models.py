@@ -17,5 +17,24 @@ class assignment(models.Model):
     filename = models.CharField(max_length=50)
     status1 = models.CharField(max_length=15)
 
+class solution(models.Model):
+    solutionno = models.AutoField(primary_key=True)
+
+    assignment = models.OneToOneField(
+        assignment,
+        on_delete=models.CASCADE
+    )
+
+    emailid = models.CharField(max_length=50)
+    solutiontext = models.TextField(blank=True)
+
+    filename = models.FileField(
+        upload_to="solutions/",
+        blank=True
+    )
+
+    submitdate = models.DateField(auto_now_add=True)
+    status1 = models.CharField(max_length=15, default="pending")
+
     #python manage.py makemigrations
     #python manage.py migrate

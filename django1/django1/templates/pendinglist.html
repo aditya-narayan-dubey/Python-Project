@@ -1,0 +1,159 @@
+
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block menu %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="/adminhome/">
+            Student Assignment Assistant
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/adminhome/">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/studentslist/">
+                        Student List
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/assignmentlist/">
+                        Assignment List
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/pendinglist/">
+                        Pending List
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-warning ms-lg-3"
+                       href="/logout1/">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="container py-5" id="booking">
+    <div class="row justify-content-center">
+
+        <div class="col-md-12">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Pending Assignment List
+                </h2>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped table-hover">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Assignment No.</th>
+                                <th>Assignment Title</th>
+                                <th>Submission Date</th>
+                                <th>Email Id</th>
+                                <th>File</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for x in result %}
+
+                            <tr>
+                                <td>{{ x.assignmentno }}</td>
+                                <td>{{ x.assigntitle }}</td>
+                                <td>{{ x.submitdate }}</td>
+                                <td>{{ x.emailid }}</td>
+                                
+
+                                <td>
+                                    {% if x.filename %}
+
+                                    <a href="/media/{{ x.filename|urlencode }}"
+                                       class="btn btn-primary btn-sm"
+                                       target="_blank"
+                                       rel="noopener">
+                                        View
+                                    </a>
+
+                                    <a href="/media/{{ x.filename|urlencode }}"
+                                       class="btn btn-success btn-sm"
+                                       download>
+                                        Download
+                                    </a>
+
+                                    {% else %}
+
+                                    No File Available
+
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        {{ x.status1|title }}
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No pending assignments found
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

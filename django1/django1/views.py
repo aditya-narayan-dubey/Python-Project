@@ -47,7 +47,8 @@ def login(request):
         pwd = request.POST.get("pwd")
 
         res = models.mstuser1.objects.filter(
-            emailid=emailid, pwd=pwd
+            emailid=emailid,
+            pwd=pwd
         )
 
         if len(res) > 0:
@@ -64,6 +65,7 @@ def login(request):
                 return redirect("/studenthome/")
             else:
                 return redirect("/")
+
         else:
             msg = "Invalid emailid and password"
 
@@ -96,7 +98,9 @@ def studentlist(request):
     if role != "admin":
         return redirect("/login/")
 
-    result = models.mstuser1.objects.filter(role="student")
+    result = models.mstuser1.objects.filter(
+        role="student"
+    )
 
     return render(request, "studentslist.html", {
         "result": result
@@ -137,15 +141,28 @@ def addassignment(request):
         return render(request, "addassignment.html", context)
 
     else:
-        assigntitle = request.POST.get("assigntitle", "").strip()
+        assigntitle = request.POST.get(
+            "assigntitle", ""
+        ).strip()
+
         filename = request.FILES.get("filename")
 
         if not assigntitle or len(assigntitle) > 25 or not filename:
             context["msg"] = "Please enter a valid title and select a file"
-            return render(request, "addassignment.html", context)
+
+            return render(
+                request,
+                "addassignment.html",
+                context
+            )
 
         fs = FileSystemStorage()
-        filename = fs.save(filename.name, filename, max_length=50)
+
+        filename = fs.save(
+            filename.name,
+            filename,
+            max_length=50
+        )
 
         res = models.assignment(
             assigntitle=assigntitle,
@@ -161,6 +178,7 @@ def addassignment(request):
 
         return render(request, "addassignment.html", context)
 
+
 def assignmentlist(request):
     role = request.session.get("role")
 
@@ -172,3 +190,101 @@ def assignmentlist(request):
     return render(request, "assignmentlist.html", {
         "result": result
     })
+
+
+def pendinglist(request):
+    role = request.session.get("role")
+
+    if role != "admin":
+        return redirect("/login/")
+
+    result = models.assignment.objects.filter(
+        status1__iexact="pending"
+    )
+
+    return render(request, "pendinglist.html", {
+        "result": result
+    })
+
+
+# Solution Panel
+
+def solution(request):
+    role = request.session.get("role")
+    emailid = request.session.get("emailid")
+    name = request.session.get("name")
+
+    if role != "student" or not emailid:
+        return redirect("/login/")
+
+    result = models.assignment.objects.filter(
+        emailid=emailid
+    )
+
+    msg = ""
+
+    if request.method == "POST":
+
+        assignmentno = request.POST.get("assignmentno")
+
+        solutiontext = request.POST.get(
+            "solutiontext", ""
+        ).strip()
+
+        filename = request.FILES.get("filename")
+
+        selected = None
+
+        if assignmentno and assignmentno.isdecimal():
+            selected = result.filter(
+                assignmentno=assignmentno
+            ).first()
+
+        if selected is None:
+            msg = "Please select a valid assignment"
+
+        elif not solutiontext and not filename:
+            msg = "Please write a solution or upload a file"
+
+        elif models.solution.objects.filter(
+            assignment=selected
+        ).exists():
+            msg = "Solution already submitted"
+
+        else:
+            res = models.solution(
+                assignment=selected,
+                emailid=emailid,
+                solutiontext=solutiontext,
+                filename=filename or "",
+                status1="pending"
+            )
+
+            res.save()
+
+            msg = "Solution submitted successfully"
+
+    solutions = models.solution.objects.filter(
+        emailid=emailid
+    )
+
+    return render(request, "solution.html", {
+        "result": result,
+        "solutions": solutions,
+        "emailid": emailid,
+        "name": name,
+        "role": role,
+        "msg": msg
+    })
+
+def solutionlist(request):
+    role = request.session.get("role")
+
+    if role != "admin":
+        return redirect("/login/")
+
+    result = models.solution.objects.all()
+
+    return render(request, "solutionlist.html", {
+        "result": result
+    })   
