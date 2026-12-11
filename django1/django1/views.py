@@ -1,4 +1,6 @@
-
+from django.shortcuts import get_object_or_404
+from django.views.decorators.http import require_POST
+from django.db import transaction
 from django.shortcuts import render, redirect
 from . import models
 from django.contrib.auth import logout
@@ -288,3 +290,34 @@ def solutionlist(request):
     return render(request, "solutionlist.html", {
         "result": result
     })   
+
+@require_POST
+def viewsolution(request, srno):
+    role = request.session.get("role")
+
+    if role != "admin":
+        return redirect("/login/")
+
+    res = get_object_or_404(
+        models.solution,
+        solutionno=srno
+    )
+
+    if res.filename:
+        if not res.filename.storage.exists(res.filename.name):
+            return render(request, "solutionlist.html", {
+                "result": models.solution.objects.all(),
+                "msg": "Solution file not found"
+            })
+
+    with transaction.atomic():
+        res.status1 = "checked"
+        res.save(update_fields=["status1"])
+
+        res.assignment.status1 = "checked"
+        res.assignment.save(update_fields=["status1"])
+
+    if res.filename:
+        return redirect(res.filename.url)
+
+    return redirect("/solutionlist/")

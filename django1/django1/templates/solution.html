@@ -78,8 +78,7 @@
                         <textarea name="solutiontext"
                                   class="form-control"
                                   rows="6"
-                                  placeholder="Enter your solution">
-                        </textarea>
+                                  placeholder="Enter your solution"></textarea>
 
                     </div>
 
@@ -180,9 +179,19 @@
 
                         <td>
 
-                            <span class="badge bg-warning text-dark">
-                                {{ x.status1|title }}
+                            {% if x.status1|lower == "checked" %}
+
+                            <span class="badge bg-success">
+                                Checked
                             </span>
+
+                            {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                            {% endif %}
 
                         </td>
 
