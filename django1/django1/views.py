@@ -4,7 +4,8 @@ from django.views.decorators.http import require_POST
 from django.db import transaction
 from django.contrib.auth import logout
 from django.core.files.storage import FileSystemStorage
-from django.core.exceptions import SuspiciousFileOperation
+from django.core.exceptions import SuspiciousFileOperation, ValidationError
+from django.core.validators import validate_email
 from django.http import FileResponse, Http404
 from django.conf import settings
 from . import models
@@ -21,14 +22,40 @@ def about(request):
     return render(request, "about.html")
 
 
+# Student Registration with Duplicate Email Check
+
 def register(request):
     if request.method == "GET":
-        return render(request, "register.html")
+        return render(request, "register.html", {"msg": ""})
+
     else:
         name = request.POST.get("name")
         mobile = request.POST.get("mobile")
-        emailid = request.POST.get("emailid")
+        emailid = request.POST.get("emailid", "").strip().lower()
         pwd = request.POST.get("pwd")
+
+        # Validate Email
+        try:
+            validate_email(emailid)
+
+            if len(emailid) > 50:
+                raise ValidationError("Email is too long")
+
+        except ValidationError:
+            return render(request, "register.html", {
+                "msg": "Please enter a valid email address!",
+                "msg_type": "danger"
+            })
+
+        # Check Duplicate Email
+        if models.mstuser1.objects.filter(
+            emailid__iexact=emailid
+        ).exists():
+
+            return render(request, "register.html", {
+                "msg": "Email already registered!",
+                "msg_type": "danger"
+            })
 
         res = models.mstuser1(
             name=name,
@@ -40,12 +67,17 @@ def register(request):
 
         res.save()
 
-        return render(request, "register.html")
+        return render(request, "register.html", {
+            "msg": "Registration successful!",
+            "msg_type": "success"
+        })
 
 
 def contact(request):
     return render(request, "contact.html")
 
+
+# Login
 
 def login(request):
     if request.method == "GET":
@@ -83,6 +115,8 @@ def login(request):
         return render(request, "login.html", {"msg": msg})
 
 
+# Admin Home
+
 def adminhome(request):
     emailid = request.session.get("emailid")
     role = request.session.get("role")
@@ -98,10 +132,14 @@ def adminhome(request):
     })
 
 
+# Logout
+
 def logout1(request):
     logout(request)
     return redirect("/")
 
+
+# Student List
 
 def studentlist(request):
     role = request.session.get("role")
@@ -117,6 +155,8 @@ def studentlist(request):
         "result": result
     })
 
+
+# Student Home
 
 def studenthome(request):
     emailid = request.session.get("emailid")
