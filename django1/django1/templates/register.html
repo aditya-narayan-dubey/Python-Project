@@ -14,6 +14,11 @@
 
             <div class="card shadow p-4">
 
+                {% if msg%}
+                <script>
+                    alert("{{msg}}");
+                </script>
+                {% endif %}
                 <h2 class="text-center section-title">
                     Create Your Profile
                 </h2>
