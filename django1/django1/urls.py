@@ -37,6 +37,7 @@ urlpatterns = [
     path('solution/', views.solution),
     path('solutionlist/', views.solutionlist),
     path('viewsolution/<int:srno>/', views.viewsolution),
+    path('download/<path:filename>/', views.download_file, name='download_file'),
 
 ]
 

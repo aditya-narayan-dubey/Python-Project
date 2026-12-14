@@ -6,7 +6,6 @@
 
 <section class="container py-5" id="booking">
     <div class="row justify-content-center">
-
         <div class="col-md-12">
 
             <div class="card shadow p-4">
@@ -46,7 +45,7 @@
                                 <td>{{ x.assignment.assigntitle }}</td>
                                 <td>{{ x.emailid }}</td>
                                 <td>{{ x.submitdate }}</td>
-                                <td>{{ x.solutiontext }}</td>
+                                <td>{{ x.solutiontext|linebreaksbr }}</td>
 
                                 <td>
 
@@ -66,26 +65,33 @@
 
                                     </form>
 
-                                    <a href="{{ x.filename.url }}"
-                                       class="btn btn-success btn-sm"
-                                       download>
+                                    <a href="{% url 'download_file' x.filename.name %}"
+                                       class="btn btn-success btn-sm">
                                         Download
                                     </a>
 
                                     {% else %}
 
-                                    <form method="post"
-                                          action="/viewsolution/{{ x.solutionno }}/"
-                                          class="d-inline">
+                                        {% if x.status1|lower != "checked" %}
 
-                                        {% csrf_token %}
+                                        <form method="post"
+                                              action="/viewsolution/{{ x.solutionno }}/"
+                                              class="d-inline">
 
-                                        <button type="submit"
-                                                class="btn btn-primary btn-sm">
-                                            Mark Checked
-                                        </button>
+                                            {% csrf_token %}
 
-                                    </form>
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm">
+                                                Mark Checked
+                                            </button>
+
+                                        </form>
+
+                                        {% else %}
+
+                                        No File Available
+
+                                        {% endif %}
 
                                     {% endif %}
 
@@ -99,11 +105,15 @@
                                         Checked
                                     </span>
 
-                                    {% else %}
+                                    {% elif x.status1|lower == "pending" %}
 
                                     <span class="badge bg-warning text-dark">
                                         Pending
                                     </span>
+
+                                    {% else %}
+
+                                    {{ x.status1|title }}
 
                                     {% endif %}
 

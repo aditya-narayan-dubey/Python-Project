@@ -7,7 +7,6 @@
 <section class="container py-5" id="booking">
 
     <div class="row justify-content-center">
-
         <div class="col-md-8">
 
             <div class="card shadow p-4">
@@ -17,9 +16,11 @@
                 </h2>
 
                 {% if msg %}
+
                     <div class="alert alert-info">
                         {{ msg }}
                     </div>
+
                 {% endif %}
 
                 <form method="post"
@@ -28,6 +29,7 @@
                     {% csrf_token %}
 
                     <!-- Assignment Selection -->
+
                     <div class="mb-3">
 
                         <label class="form-label">
@@ -55,6 +57,7 @@
                     </div>
 
                     <!-- Student Email -->
+
                     <div class="mb-3">
 
                         <label class="form-label">
@@ -69,6 +72,7 @@
                     </div>
 
                     <!-- Solution Text -->
+
                     <div class="mb-3">
 
                         <label class="form-label">
@@ -83,6 +87,7 @@
                     </div>
 
                     <!-- Solution File -->
+
                     <div class="mb-3">
 
                         <label class="form-label">
@@ -105,9 +110,7 @@
                 </form>
 
             </div>
-
         </div>
-
     </div>
 
     <!-- Submitted Solutions List -->
@@ -120,8 +123,7 @@
 
         <div class="table-responsive">
 
-            <table class="table table-bordered
-                          table-striped table-hover">
+            <table class="table table-bordered table-striped table-hover">
 
                 <thead class="table-dark">
 
@@ -143,14 +145,9 @@
                     <tr>
 
                         <td>{{ x.solutionno }}</td>
-
-                        <td>
-                            {{ x.assignment.assigntitle }}
-                        </td>
-
+                        <td>{{ x.assignment.assigntitle }}</td>
                         <td>{{ x.submitdate }}</td>
-
-                        <td>{{ x.solutiontext }}</td>
+                        <td>{{ x.solutiontext|linebreaksbr }}</td>
 
                         <td>
 
@@ -163,15 +160,16 @@
                                 View
                             </a>
 
-                            <a href="{{ x.filename.url }}"
-                               class="btn btn-success btn-sm"
-                               download>
+                            <a href="{% url 'download_file' x.filename.name %}"
+                               class="btn btn-success btn-sm">
                                 Download
                             </a>
 
                             {% else %}
 
+                            <span class="text-muted">
                                 No File
+                            </span>
 
                             {% endif %}
 
@@ -185,11 +183,15 @@
                                 Checked
                             </span>
 
-                            {% else %}
+                            {% elif x.status1|lower == "pending" %}
 
                             <span class="badge bg-warning text-dark">
                                 Pending
                             </span>
+
+                            {% else %}
+
+                            {{ x.status1|title }}
 
                             {% endif %}
 

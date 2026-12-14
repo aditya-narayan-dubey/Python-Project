@@ -1,11 +1,16 @@
-from django.shortcuts import get_object_or_404
+
+from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.db import transaction
-from django.shortcuts import render, redirect
-from . import models
 from django.contrib.auth import logout
 from django.core.files.storage import FileSystemStorage
+from django.core.exceptions import SuspiciousFileOperation
+from django.http import FileResponse, Http404
+from django.conf import settings
+from . import models
+
 import datetime
+import os
 
 
 def home(request):
@@ -34,6 +39,7 @@ def register(request):
         )
 
         res.save()
+
         return render(request, "register.html")
 
 
@@ -44,6 +50,7 @@ def contact(request):
 def login(request):
     if request.method == "GET":
         return render(request, "login.html", {"msg": ""})
+
     else:
         emailid = request.POST.get("emailid")
         pwd = request.POST.get("pwd")
@@ -63,8 +70,10 @@ def login(request):
 
             if role == "admin":
                 return redirect("/adminhome/")
+
             elif role == "student":
                 return redirect("/studenthome/")
+
             else:
                 return redirect("/")
 
@@ -124,6 +133,8 @@ def studenthome(request):
     })
 
 
+# Add Assignment
+
 def addassignment(request):
     role = request.session.get("role")
     emailid = request.session.get("emailid")
@@ -178,8 +189,14 @@ def addassignment(request):
 
         context["msg"] = "Assignment uploaded successfully"
 
-        return render(request, "addassignment.html", context)
+        return render(
+            request,
+            "addassignment.html",
+            context
+        )
 
+
+# Assignment List
 
 def assignmentlist(request):
     role = request.session.get("role")
@@ -193,6 +210,8 @@ def assignmentlist(request):
         "result": result
     })
 
+
+# Pending Assignment List
 
 def pendinglist(request):
     role = request.session.get("role")
@@ -209,7 +228,7 @@ def pendinglist(request):
     })
 
 
-# Solution Panel
+# Student Solution Panel
 
 def solution(request):
     role = request.session.get("role")
@@ -251,6 +270,7 @@ def solution(request):
         elif models.solution.objects.filter(
             assignment=selected
         ).exists():
+
             msg = "Solution already submitted"
 
         else:
@@ -279,6 +299,9 @@ def solution(request):
         "msg": msg
     })
 
+
+# Admin Solution List
+
 def solutionlist(request):
     role = request.session.get("role")
 
@@ -289,7 +312,10 @@ def solutionlist(request):
 
     return render(request, "solutionlist.html", {
         "result": result
-    })   
+    })
+
+
+# View Solution and Update Status
 
 @require_POST
 def viewsolution(request, srno):
@@ -304,13 +330,16 @@ def viewsolution(request, srno):
     )
 
     if res.filename:
+
         if not res.filename.storage.exists(res.filename.name):
+
             return render(request, "solutionlist.html", {
                 "result": models.solution.objects.all(),
                 "msg": "Solution file not found"
             })
 
     with transaction.atomic():
+
         res.status1 = "checked"
         res.save(update_fields=["status1"])
 
@@ -321,3 +350,53 @@ def viewsolution(request, srno):
         return redirect(res.filename.url)
 
     return redirect("/solutionlist/")
+
+
+# Download Assignment and Solution Files
+
+def download_file(request, filename):
+    role = request.session.get("role")
+    emailid = request.session.get("emailid")
+
+    if role not in ["admin", "student"]:
+        return redirect("/login/")
+
+    assignments = models.assignment.objects.filter(
+        filename=filename
+    )
+
+    solutions = models.solution.objects.filter(
+        filename=filename
+    )
+
+    if role == "student":
+
+        if not emailid:
+            return redirect("/login/")
+
+        assignments = assignments.filter(
+            emailid=emailid
+        )
+
+        solutions = solutions.filter(
+            emailid=emailid
+        )
+
+    if not assignments.exists() and not solutions.exists():
+        raise Http404("File Not Found")
+
+    fs = FileSystemStorage(
+        location=settings.MEDIA_ROOT
+    )
+
+    try:
+        file = fs.open(filename, "rb")
+
+        return FileResponse(
+            file,
+            as_attachment=True,
+            filename=os.path.basename(filename)
+        )
+
+    except (OSError, SuspiciousFileOperation):
+        raise Http404("File Not Found")
