@@ -1,69 +1,111 @@
+
 {% extends 'masterpage.html' %}
 {% load static %}
 
 {% block menu %}
+
 <!-- Navigation Menu -->
+
 <nav class="navbar navbar-expand-lg">
+
     <div class="container">
 
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="/studenthome/">
             Student Assignment Assistant
         </a>
 
         <button class="navbar-toggler bg-light"
+                type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#menu">
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="menu">
 
             <ul class="navbar-nav ms-auto">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="/studenthome/">Home</a>
-                </li>
-                 <li class="nav-item">
-                    <a class="nav-link" href="/addassignment/">Add Assignment</a>
-                </li>
-
+                <!-- Home -->
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#">View Profile</a>
+                    <a class="nav-link" href="/studenthome/">
+                        Home
+                    </a>
                 </li>
+
+                <!-- Add Assignment -->
+
                 <li class="nav-item">
-    <a class="nav-link" href="/solution/">
-        Solution
-    </a>
-</li>
+                    <a class="nav-link" href="/addassignment/">
+                        Add Assignment
+                    </a>
+                </li>
+
+                <!-- Update Profile -->
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/updateprofile/">
+                        Update Profile
+                    </a>
+                </li>
+
+                <!-- Solution -->
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/solution/">
+                        Solution
+                    </a>
+                </li>
+
+                <!-- Logout -->
 
                 <li class="nav-item">
                     <a class="btn btn-warning ms-lg-3"
-                       href="/logout1/">Logout</a>
+                       href="/logout1/">
+                        Logout
+                    </a>
                 </li>
 
             </ul>
+
         </div>
+
     </div>
+
 </nav>
 
+
 <!-- Title Section -->
+
 <section class="hero">
+
     <div class="container">
 
-        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+        <h1>
+            Simplify Your Assignments, Amplify Your Success!
+        </h1>
 
     </div>
+
 </section>
+
 {% endblock %}
 
 
 {% block content %}
+
 <!-- Student Home Page -->
+
 <section class="container py-5" id="booking">
+
     <div class="row justify-content-center">
 
-        <div class="col-md-7">
+        <div class="col-12 col-md-7">
 
             <div class="card shadow p-4">
 
@@ -72,7 +114,11 @@
                 </h2>
 
             </div>
+
         </div>
+
     </div>
+
 </section>
+
 {% endblock %}
