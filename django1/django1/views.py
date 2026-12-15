@@ -163,13 +163,30 @@ def studenthome(request):
     role = request.session.get("role")
     name = request.session.get("name")
 
-    if role != "student":
+    if role != "student" or not emailid:
         return redirect("/login/")
+
+    assignments = models.assignment.objects.filter(emailid=emailid)
+
+    total_assignments = assignments.count()
+    checked_assignments = assignments.filter(status1__iexact="checked").count()
+    pending_assignments = assignments.filter(status1__iexact="pending").count()
+    submitted_solutions = models.solution.objects.filter(emailid=emailid).count()
+
+    completion_rate = round(checked_assignments / total_assignments * 100) if total_assignments else 0
+
+    recent_assignments = assignments.order_by("-submitdate", "-assignmentno")[:5]
 
     return render(request, "studenthome.html", {
         "role": role,
         "emailid": emailid,
-        "name": name
+        "name": name,
+        "total_assignments": total_assignments,
+        "checked_assignments": checked_assignments,
+        "pending_assignments": pending_assignments,
+        "submitted_solutions": submitted_solutions,
+        "completion_rate": completion_rate,
+        "recent_assignments": recent_assignments
     })
 
 
@@ -498,3 +515,60 @@ def updateprofile(request):
             context["msg_type"] = "success"
 
     return render(request, "updateprofile.html", context)
+
+
+# Session Checking Middleware
+
+def sessioncheck_middleware(get_response):
+
+    def middleware(request):
+
+        role = request.session.get("role")
+        emailid = request.session.get("emailid")
+        path = request.path_info
+
+        # Student Protected Pages
+
+        student_pages = [
+            "/studenthome/",
+            "/addassignment/",
+            "/solution/",
+            "/updateprofile/"
+        ]
+
+        # Admin Protected Pages
+
+        admin_pages = [
+            "/adminhome/",
+            "/studentslist/",
+            "/assignmentlist/",
+            "/pendinglist/",
+            "/solutionlist/"
+        ]
+
+        # Student Session Checking
+
+        if path in student_pages:
+
+            if role != "student" or not emailid:
+                return redirect("/login/")
+
+        # Admin Session Checking
+
+        if path in admin_pages or path.startswith("/viewsolution/"):
+
+            if role != "admin" or not emailid:
+                return redirect("/login/")
+
+        # File Download Session Checking
+
+        if path.startswith("/download/"):
+
+            if role not in ["admin", "student"] or not emailid:
+                return redirect("/login/")
+
+        response = get_response(request)
+
+        return response
+
+    return middleware

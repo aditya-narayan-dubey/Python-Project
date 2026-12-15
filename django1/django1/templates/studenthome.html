@@ -4,8 +4,6 @@
 
 {% block menu %}
 
-<!-- Navigation Menu -->
-
 <nav class="navbar navbar-expand-lg">
 
     <div class="container">
@@ -30,15 +28,11 @@
 
             <ul class="navbar-nav ms-auto">
 
-                <!-- Home -->
-
                 <li class="nav-item">
                     <a class="nav-link" href="/studenthome/">
                         Home
                     </a>
                 </li>
-
-                <!-- Add Assignment -->
 
                 <li class="nav-item">
                     <a class="nav-link" href="/addassignment/">
@@ -46,23 +40,17 @@
                     </a>
                 </li>
 
-                <!-- Update Profile -->
-
                 <li class="nav-item">
                     <a class="nav-link" href="/updateprofile/">
                         Update Profile
                     </a>
                 </li>
 
-                <!-- Solution -->
-
                 <li class="nav-item">
                     <a class="nav-link" href="/solution/">
                         Solution
                     </a>
                 </li>
-
-                <!-- Logout -->
 
                 <li class="nav-item">
                     <a class="btn btn-warning ms-lg-3"
@@ -79,15 +67,13 @@
 
 </nav>
 
-
-<!-- Title Section -->
-
 <section class="hero">
 
     <div class="container">
 
         <h1>
-            Simplify Your Assignments, Amplify Your Success!
+            Simplify Your Assignments,
+            Amplify Your Success!
         </h1>
 
     </div>
@@ -99,23 +85,475 @@
 
 {% block content %}
 
-<!-- Student Home Page -->
+<style>
 
-<section class="container py-5" id="booking">
+    .student-dashboard .dashboard-heading {
+        color: #172554;
+        font-weight: 700;
+    }
 
-    <div class="row justify-content-center">
+    .student-dashboard .dashboard-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
 
-        <div class="col-12 col-md-7">
+    .student-dashboard .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+    }
 
-            <div class="card shadow p-4">
+    .student-dashboard .stat-number {
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
 
-                <h2 class="text-center section-title">
-                    Welcome {{ name }}
-                </h2>
+    .student-dashboard .stat-label {
+        font-size: 15px;
+        color: #64748b;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    .student-dashboard .total-card {
+        border-left: 5px solid #2563eb;
+    }
+
+    .student-dashboard .checked-card {
+        border-left: 5px solid #198754;
+    }
+
+    .student-dashboard .pending-card {
+        border-left: 5px solid #f59e0b;
+    }
+
+    .student-dashboard .solution-card {
+        border-left: 5px solid #7c3aed;
+    }
+
+    .student-dashboard .dashboard-panel {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .student-dashboard .panel-title {
+        font-size: 21px;
+        color: #172554;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .student-dashboard .dashboard-progress {
+        height: 18px;
+        background: #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .student-dashboard .progress-bar {
+        background: linear-gradient(
+            90deg, #2563eb, #60a5fa
+        );
+        border-radius: 20px;
+        transition: width 0.6s ease;
+    }
+
+    .student-dashboard .quick-action {
+        display: block;
+        padding: 22px 12px;
+        background: #eff6ff;
+        color: #172554;
+        border: 1px solid #dbeafe;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 12px;
+        font-weight: 600;
+        height: 100%;
+        transition: 0.3s;
+    }
+
+    .student-dashboard .quick-action:hover {
+        background: #2563eb;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .student-dashboard .action-icon {
+        font-size: 28px;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .student-dashboard .assignment-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .student-dashboard .assignment-item:last-child {
+        border-bottom: none;
+    }
+
+    .student-dashboard .assignment-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #172554;
+        margin-bottom: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .student-dashboard .assignment-date {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .student-dashboard .status-checked {
+        color: #166534;
+        background: #dcfce7;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .student-dashboard .status-pending {
+        color: #92400e;
+        background: #fef3c7;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+
+        .student-dashboard .dashboard-card {
+            padding: 15px;
+        }
+
+        .student-dashboard .stat-number {
+            font-size: 30px;
+        }
+
+        .student-dashboard .stat-label {
+            font-size: 12px;
+        }
+
+        .student-dashboard .dashboard-panel {
+            padding: 16px;
+        }
+
+        .student-dashboard .panel-title {
+            font-size: 18px;
+        }
+
+        .student-dashboard .dashboard-heading {
+            font-size: 25px;
+        }
+
+        .student-dashboard .quick-action {
+            font-size: 13px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .student-dashboard * {
+            transition: none !important;
+        }
+    }
+
+</style>
+
+
+<section class="container py-5 student-dashboard">
+
+    <!-- Welcome Section -->
+
+    <div class="mb-4">
+
+        <h2 class="dashboard-heading">
+            Welcome, {{ name }}!
+        </h2>
+
+        <p class="text-muted">
+            Here's your academic progress overview.
+        </p>
+
+    </div>
+
+
+    <!-- Dashboard Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- Total Assignments -->
+
+        <div class="col-6 col-lg-3">
+
+            <div class="dashboard-card total-card">
+
+                <div class="stat-number text-primary">
+                    {{ total_assignments }}
+                </div>
+
+                <p class="stat-label">
+                    Total Assignments
+                </p>
 
             </div>
 
         </div>
+
+
+        <!-- Checked Assignments -->
+
+        <div class="col-6 col-lg-3">
+
+            <div class="dashboard-card checked-card">
+
+                <div class="stat-number text-success">
+                    {{ checked_assignments }}
+                </div>
+
+                <p class="stat-label">
+                    Checked Assignments
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending Assignments -->
+
+        <div class="col-6 col-lg-3">
+
+            <div class="dashboard-card pending-card">
+
+                <div class="stat-number"
+                     style="color: #f59e0b;">
+
+                    {{ pending_assignments }}
+
+                </div>
+
+                <p class="stat-label">
+                    Pending Assignments
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Submitted Solutions -->
+
+        <div class="col-6 col-lg-3">
+
+            <div class="dashboard-card solution-card">
+
+                <div class="stat-number"
+                     style="color: #7c3aed;">
+
+                    {{ submitted_solutions }}
+
+                </div>
+
+                <p class="stat-label">
+                    Submitted Solutions
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Assignment Progress -->
+
+    <div class="dashboard-panel mb-4">
+
+        <div class="d-flex justify-content-between
+                    align-items-center gap-2">
+
+            <h3 class="panel-title mb-2">
+                Assignment Progress
+            </h3>
+
+            <h3 class="text-primary fw-bold">
+                {{ completion_rate }}%
+            </h3>
+
+        </div>
+
+        <div class="progress dashboard-progress mt-3"
+             role="progressbar"
+             aria-label="Assignment progress"
+             aria-valuenow="{{ completion_rate }}"
+             aria-valuemin="0"
+             aria-valuemax="100">
+
+            <div class="progress-bar"
+                 style="width: {{ completion_rate }}%;">
+
+            </div>
+
+        </div>
+
+        <p class="text-muted mt-3 mb-0">
+
+            {{ checked_assignments }} out of
+            {{ total_assignments }} assignments checked.
+
+        </p>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="dashboard-panel mb-4">
+
+        <h3 class="panel-title">
+            Quick Actions
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-md-4">
+
+                <a href="/addassignment/"
+                   class="quick-action">
+
+                    <span class="action-icon">
+                        📄
+                    </span>
+
+                    Add Assignment
+
+                </a>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <a href="/solution/"
+                   class="quick-action">
+
+                    <span class="action-icon">
+                        📝
+                    </span>
+
+                    Submit Solution
+
+                </a>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <a href="/updateprofile/"
+                   class="quick-action">
+
+                    <span class="action-icon">
+                        👤
+                    </span>
+
+                    Update Profile
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Assignments -->
+
+    <div class="dashboard-panel mb-4">
+
+        <h3 class="panel-title">
+            Recent Assignments
+        </h3>
+
+        {% for x in recent_assignments %}
+
+        <div class="assignment-item">
+
+            <div style="min-width: 0;">
+
+                <h5 class="assignment-name">
+                    {{ x.assigntitle }}
+                </h5>
+
+                <span class="assignment-date">
+
+                    Submitted on:
+                    {{ x.submitdate|date:"d M Y" }}
+
+                </span>
+
+            </div>
+
+            <div class="flex-shrink-0">
+
+                {% if x.status1|lower == "checked" %}
+
+                    <span class="status-checked">
+                        Checked
+                    </span>
+
+                {% elif x.status1|lower == "pending" %}
+
+                    <span class="status-pending">
+                        Pending
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        {{ x.status1|title }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-center py-4">
+
+            <p class="text-muted">
+                No assignments uploaded yet.
+            </p>
+
+            <a href="/addassignment/"
+               class="btn btn-primary">
+
+                Upload Your First Assignment
+
+            </a>
+
+        </div>
+
+        {% endfor %}
 
     </div>
 
