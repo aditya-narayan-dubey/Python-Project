@@ -1,0 +1,129 @@
+
+{% extends 'studenthome.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="container py-5" id="booking">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-7">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center section-title">
+                    Update Profile
+                </h2>
+
+                {% if msg %}
+
+                <div class="alert alert-{{ msg_type }}"
+                     role="alert">
+                    {{ msg }}
+                </div>
+
+                {% endif %}
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <!-- Student Name -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Student Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="name"
+                               id="name"
+                               value="{{ profile_name }}"
+                               maxlength="30"
+                               required>
+
+                    </div>
+
+                    <!-- Mobile Number -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Mobile Number
+                        </label>
+
+                        <input type="tel"
+                               class="form-control"
+                               name="mobile"
+                               id="mobile"
+                               value="{{ profile_mobile }}"
+                               inputmode="numeric"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                    </div>
+
+                    <!-- Email Address -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="emailid"
+                               value="{{ emailid }}"
+                               readonly>
+
+                        <div class="form-text">
+                            Your registered email cannot be changed here.
+                        </div>
+
+                    </div>
+
+                    <!-- Role -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Role
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="{{ role|title }}"
+                               readonly>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Update Profile
+
+                    </button>
+
+                    <a href="/studenthome/"
+                       class="btn btn-outline-secondary w-100 mt-2">
+
+                        Back to Home
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

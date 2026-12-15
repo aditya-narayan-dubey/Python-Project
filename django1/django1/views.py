@@ -440,3 +440,61 @@ def download_file(request, filename):
 
     except (OSError, SuspiciousFileOperation):
         raise Http404("File Not Found")
+
+
+def updateprofile(request):
+    role = request.session.get("role")
+    emailid = request.session.get("emailid")
+
+    if role != "student" or not emailid:
+        return redirect("/login/")
+
+    try:
+        student = models.mstuser1.objects.get(
+            emailid=emailid,
+            role="student"
+        )
+    except models.mstuser1.DoesNotExist:
+        return redirect("/login/")
+    except models.mstuser1.MultipleObjectsReturned:
+        raise Http404("Duplicate student profiles found. Contact admin.")
+
+    context = {
+        "name": student.name,
+        "role": role,
+        "emailid": student.emailid,
+        "profile_name": student.name,
+        "profile_mobile": str(student.mobile).zfill(10),
+        "msg": "",
+        "msg_type": ""
+    }
+
+    if request.method == "POST":
+
+        name = request.POST.get("name", "").strip()
+        mobile = request.POST.get("mobile", "").strip()
+
+        context["profile_name"] = name
+        context["profile_mobile"] = mobile
+
+        if not name or len(name) > 30:
+            context["msg"] = "Enter a valid name (1-30 characters)."
+            context["msg_type"] = "danger"
+
+        elif len(mobile) != 10 or not mobile.isascii() or not mobile.isdecimal():
+            context["msg"] = "Enter a valid 10-digit mobile number."
+            context["msg_type"] = "danger"
+
+        else:
+            student.name = name
+            student.mobile = int(mobile)
+
+            student.save(update_fields=["name", "mobile"])
+
+            request.session["name"] = student.name
+
+            context["name"] = student.name
+            context["msg"] = "Profile updated successfully!"
+            context["msg_type"] = "success"
+
+    return render(request, "updateprofile.html", context)

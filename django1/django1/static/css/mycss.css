@@ -1,65 +1,514 @@
-    
-        body {
-            background: #f5f7fb;
-        }
 
-        .navbar {
-            background: #172554;
-        }
+/* ==============================
+   Global Settings
+============================== */
 
-        .navbar-brand {
-            color: white;
-            font-size: 26px;
-            font-weight: bold;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .navbar .nav-link {
-            color: white;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .hero {
-            background: linear-gradient(120deg, #172554, #2563eb);
-            color: white;
-            padding: 90px 20px;
-            text-align: center;
-        }
+body {
+    background: #f5f7fb;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-        .hero h1 {
-            font-size: 45px;
-            font-weight: bold;
-        }
+main {
+    flex: 1;
+    min-width: 0;
+}
 
-        .course-card {
-            border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
+img {
+    max-width: 100%;
+    height: auto;
+}
 
-        .course-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 8px 20px #cccccc;
-        }
 
-        .course-card img {
-            height: 200px;
-            object-fit: cover;
-        }
+/* ==============================
+   Navigation Bar
+============================== */
 
-        .price {
-            color: #2563eb;
-            font-size: 22px;
-            font-weight: bold;
-        }
+.navbar {
+    background: #172554;
+    padding: 15px 0;
+}
 
-        .section-title {
-            font-weight: bold;
-            color: #172554;
-        }
+.navbar-brand {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
 
-        footer {
-            background: #172554;
-            color: white;
-            padding: 25px;
-        }
-    
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: white;
+}
+
+.navbar .nav-link {
+    color: white;
+    padding: 10px 12px;
+    transition: 0.2s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #ffc107;
+}
+
+.navbar-toggler {
+    border: none;
+    flex-shrink: 0;
+}
+
+.navbar-toggler:focus-visible {
+    outline: 3px solid #ffc107;
+}
+
+.navbar-nav {
+    align-items: center;
+}
+
+.navbar .btn {
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   Hero Section
+============================== */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #172554,
+        #2563eb
+    );
+
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 4vw, 45px);
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* ==============================
+   Homepage
+============================== */
+
+.welcome-text {
+    font-size: 23px;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.welcome-tagline {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.assignment-image {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   Cards
+============================== */
+
+.card {
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.course-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px #cccccc;
+}
+
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.price {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #172554;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   Forms
+============================== */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px
+        rgba(37, 99, 235, 0.12);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+input[type="file"] {
+    width: 100%;
+}
+
+form .btn {
+    min-height: 44px;
+}
+
+
+/* ==============================
+   Buttons
+============================== */
+
+.btn {
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+
+/* ==============================
+   Assignment and Solution Tables
+============================== */
+
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.table td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.table .btn {
+    white-space: nowrap;
+    margin: 3px 0;
+}
+
+.table .badge {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+
+/* ==============================
+   Footer
+============================== */
+
+footer {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+
+/* ==============================
+   Small Desktop and Laptop
+============================== */
+
+@media screen and (max-width: 1199px) {
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .navbar .nav-link {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .welcome-text {
+        font-size: 20px;
+    }
+}
+
+
+/* ==============================
+   Tablet Devices
+============================== */
+
+@media screen and (max-width: 991px) {
+
+    .navbar-brand {
+        font-size: 21px;
+        max-width: 78%;
+    }
+
+    .navbar-nav {
+        align-items: stretch;
+        padding-top: 15px;
+        gap: 5px;
+    }
+
+    .navbar .nav-link {
+        padding: 12px 10px;
+        font-size: 16px;
+    }
+
+    .navbar-nav .btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .welcome-text {
+        font-size: 19px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 20px !important;
+    }
+
+    .table {
+        min-width: 750px;
+    }
+}
+
+
+/* ==============================
+   Mobile Devices
+============================== */
+
+@media screen and (max-width: 576px) {
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+        max-width: 75%;
+        line-height: 1.4;
+    }
+
+    .navbar-toggler {
+        padding: 6px 8px;
+    }
+
+    .hero {
+        padding: 45px 12px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+        line-height: 1.4;
+    }
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .py-5 {
+        padding-top: 28px !important;
+        padding-bottom: 28px !important;
+    }
+
+    .section-title {
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .welcome-text {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .welcome-tagline {
+        font-size: 16px;
+    }
+
+    #about {
+        text-align: center;
+    }
+
+    .assignment-image {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+
+    .card {
+        padding: 16px !important;
+        border-radius: 10px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .form-label {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+
+    form .btn {
+        min-height: 44px;
+    }
+
+    .table {
+        min-width: 700px;
+        font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px;
+    }
+
+    .table .btn {
+        font-size: 12px;
+    }
+
+    .table .badge {
+        font-size: 11px;
+    }
+
+    .alert {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        padding: 20px 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==============================
+   Small Mobile Devices
+============================== */
+
+@media screen and (max-width: 360px) {
+
+    .navbar-brand {
+        font-size: 15px;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 12px !important;
+    }
+
+    .welcome-text {
+        font-size: 16px;
+    }
+}
+
+
+/* Reduce animations if requested */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .course-card,
+    .btn,
+    .nav-link {
+        transition: none;
+    }
+
+    .course-card:hover {
+        transform: none;
+    }
+}
