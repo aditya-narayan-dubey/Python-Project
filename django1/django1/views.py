@@ -1,4 +1,6 @@
-
+from .emailAPI import sendMail
+import smtplib
+import logging
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.db import transaction
@@ -13,6 +15,8 @@ from . import models
 import datetime
 import os
 
+logger = logging.getLogger(__name__)
+
 
 def home(request):
     return render(request, "masterpage.html")
@@ -25,29 +29,35 @@ def about(request):
 # Student Registration with Duplicate Email Check
 
 def register(request):
+
     if request.method == "GET":
         return render(request, "register.html", {"msg": ""})
 
     else:
+
         name = request.POST.get("name")
         mobile = request.POST.get("mobile")
         emailid = request.POST.get("emailid", "").strip().lower()
         pwd = request.POST.get("pwd")
 
-        # Validate Email
+        # Email Validation
+
         try:
+
             validate_email(emailid)
 
             if len(emailid) > 50:
                 raise ValidationError("Email is too long")
 
         except ValidationError:
+
             return render(request, "register.html", {
                 "msg": "Please enter a valid email address!",
                 "msg_type": "danger"
             })
 
-        # Check Duplicate Email
+        # Duplicate Email Check
+
         if models.mstuser1.objects.filter(
             emailid__iexact=emailid
         ).exists():
@@ -56,6 +66,8 @@ def register(request):
                 "msg": "Email already registered!",
                 "msg_type": "danger"
             })
+
+        # Save Student Information
 
         res = models.mstuser1(
             name=name,
@@ -67,12 +79,26 @@ def register(request):
 
         res.save()
 
+        # Send Registration Email
+
+        try:
+
+            sendMail(emailid, name)
+
+            msg = "Registration successful! Confirmation email sent."
+
+        except (smtplib.SMTPException, OSError, ValueError):
+
+            logger.exception("Registration email failed")
+
+            msg = "Registration successful! Confirmation email could not be sent."
+
         return render(request, "register.html", {
-            "msg": "Registration successful!",
+            "msg": msg,
             "msg_type": "success"
         })
 
-
+        
 def contact(request):
     return render(request, "contact.html")
 
