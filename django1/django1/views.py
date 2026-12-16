@@ -115,20 +115,58 @@ def login(request):
         return render(request, "login.html", {"msg": msg})
 
 
-# Admin Home
+# Admin Dashboard
 
 def adminhome(request):
     emailid = request.session.get("emailid")
     role = request.session.get("role")
     name = request.session.get("name")
 
-    if role != "admin":
+    if role != "admin" or not emailid:
         return redirect("/login/")
+
+    # Student Statistics
+    total_students = models.mstuser1.objects.filter(
+        role="student"
+    ).count()
+
+    # Assignment Statistics
+    total_assignments = models.assignment.objects.count()
+    pending_assignments = models.assignment.objects.filter(
+        status1__iexact="pending"
+    ).count()
+    checked_assignments = models.assignment.objects.filter(
+        status1__iexact="checked"
+    ).count()
+
+    # Solution Statistics
+    total_solutions = models.solution.objects.count()
+    pending_solutions = models.solution.objects.filter(
+        status1__iexact="pending"
+    ).count()
+
+    # Assignment Completion Percentage
+    completion_rate = round(
+        checked_assignments / total_assignments * 100
+    ) if total_assignments else 0
+
+    # Recent 5 Assignments
+    recent_assignments = models.assignment.objects.order_by(
+        "-submitdate", "-assignmentno"
+    )[:5]
 
     return render(request, "adminhome.html", {
         "role": role,
         "emailid": emailid,
-        "name": name
+        "name": name,
+        "total_students": total_students,
+        "total_assignments": total_assignments,
+        "pending_assignments": pending_assignments,
+        "checked_assignments": checked_assignments,
+        "total_solutions": total_solutions,
+        "pending_solutions": pending_solutions,
+        "completion_rate": completion_rate,
+        "recent_assignments": recent_assignments
     })
 
 
@@ -572,3 +610,5 @@ def sessioncheck_middleware(get_response):
         return response
 
     return middleware
+
+

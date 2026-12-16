@@ -2,18 +2,24 @@
 {% load static %}
 
 {% block menu %}
-<!-- Navigation Menu -->
+
 <nav class="navbar navbar-expand-lg">
     <div class="container">
 
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="/adminhome/">
             Student Assignment Assistant
         </a>
 
-        <button class="navbar-toggler bg-light"
+        <button type="button"
+                class="navbar-toggler bg-light"
                 data-bs-toggle="collapse"
-                data-bs-target="#menu">
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="menu">
@@ -21,66 +27,542 @@
             <ul class="navbar-nav ms-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/adminhome/">Home</a>
+                    <a class="nav-link" href="/adminhome/">
+                        Home
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/studentslist/">Student List</a>
+                    <a class="nav-link" href="/studentslist/">
+                        Student List
+                    </a>
                 </li>
 
                 <li class="nav-item">
-    <a class="nav-link" href="/assignmentlist/">
-        Assignment List
-    </a>
-</li>
+                    <a class="nav-link" href="/assignmentlist/">
+                        Assignment List
+                    </a>
+                </li>
 
-<li class="nav-item">
-    <a class="nav-link" href="/pendinglist/">
-        Pending List
-    </a>
-</li>
-<li class="nav-item">
-    <a class="nav-link" href="/solutionlist/">
-        Solution List
-    </a>
-</li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/pendinglist/">
+                        Pending List
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/solutionlist/">
+                        Solution List
+                    </a>
+                </li>
 
                 <li class="nav-item">
                     <a class="btn btn-warning ms-lg-3"
-                       href="/logout1/">Logout</a>
+                       href="/logout1/">
+                        Logout
+                    </a>
                 </li>
 
             </ul>
+
         </div>
+
     </div>
 </nav>
 
-<!-- Title Section -->
 <section class="hero">
+
     <div class="container">
 
-        <h1>Simplify Your Assignments, Amplify Your Success!</h1>
+        <h1>Admin Dashboard</h1>
+
+        <p class="mb-0">
+            Manage Students, Assignments and Solutions
+        </p>
 
     </div>
+
 </section>
+
 {% endblock %}
 
 
 {% block content %}
-<!-- Admin Home Page -->
-<section class="container py-5" id="booking">
-    <div class="row justify-content-center">
 
-        <div class="col-md-7">
+<!-- Bootstrap Icons -->
 
-            <div class="card shadow p-4">
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-                <h2 class="text-center section-title">
-                    Welcome {{ name }} ({{ role|title }})
-                </h2>
+<style>
+
+    .admin-dashboard .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        height: 100%;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .admin-dashboard .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    }
+
+    .admin-dashboard .stat-icon {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .admin-dashboard .stat-number {
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .admin-dashboard .stat-label {
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    .admin-dashboard .dashboard-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .admin-dashboard .progress {
+        height: 15px;
+        border-radius: 20px;
+        background: #e2e8f0;
+    }
+
+    .admin-dashboard .progress-bar {
+        border-radius: 20px;
+        background: linear-gradient(
+            90deg, #16a34a, #4ade80
+        );
+    }
+
+    .admin-dashboard .quick-action {
+        display: block;
+        text-decoration: none;
+        text-align: center;
+        padding: 20px 10px;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: #172554;
+        height: 100%;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .admin-dashboard .quick-action:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .admin-dashboard .quick-action i {
+        display: block;
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    @media (max-width: 576px) {
+
+        .admin-dashboard .stat-card {
+            padding: 16px;
+        }
+
+        .admin-dashboard .stat-number {
+            font-size: 28px;
+        }
+
+        .admin-dashboard .stat-label {
+            font-size: 13px;
+        }
+
+        .admin-dashboard .dashboard-card {
+            padding: 16px;
+        }
+
+    }
+
+</style>
+
+
+<section class="container py-5 admin-dashboard">
+
+    <!-- Welcome Section -->
+
+    <div class="mb-4">
+
+        <h2 class="section-title">
+            Welcome, {{ name|default:"Admin" }}
+        </h2>
+
+        <p class="text-muted">
+            Monitor and manage academic activities.
+        </p>
+
+    </div>
+
+
+    <!-- Dashboard Statistics -->
+
+    <div class="row g-3">
+
+        <!-- Total Students -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon text-primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="stat-number text-primary">
+                    {{ total_students }}
+                </div>
+
+                <div class="stat-label">
+                    Total Students
+                </div>
 
             </div>
+
         </div>
+
+
+        <!-- Total Assignments -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon" style="color: #7c3aed;">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </div>
+
+                <div class="stat-number" style="color: #7c3aed;">
+                    {{ total_assignments }}
+                </div>
+
+                <div class="stat-label">
+                    Total Assignments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending Assignments -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon" style="color: #d97706;">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div class="stat-number" style="color: #d97706;">
+                    {{ pending_assignments }}
+                </div>
+
+                <div class="stat-label">
+                    Pending Assignments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Checked Assignments -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon text-success">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <div class="stat-number text-success">
+                    {{ checked_assignments }}
+                </div>
+
+                <div class="stat-label">
+                    Checked Assignments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Solutions -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon" style="color: #0891b2;">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+
+                <div class="stat-number" style="color: #0891b2;">
+                    {{ total_solutions }}
+                </div>
+
+                <div class="stat-label">
+                    Total Solutions
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending Solutions -->
+
+        <div class="col-6 col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon text-danger">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+
+                <div class="stat-number text-danger">
+                    {{ pending_solutions }}
+                </div>
+
+                <div class="stat-label">
+                    Pending Solutions
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- Completion Progress -->
+
+    <div class="dashboard-card mt-4">
+
+        <div class="d-flex justify-content-between
+                    align-items-center gap-3">
+
+            <h5 class="section-title mb-0">
+                Assignment Completion Rate
+            </h5>
+
+            <h4 class="text-success mb-0">
+                {{ completion_rate }}%
+            </h4>
+
+        </div>
+
+        <div class="progress mt-3"
+             role="progressbar"
+             aria-label="Assignment completion rate"
+             aria-valuenow="{{ completion_rate }}"
+             aria-valuemin="0"
+             aria-valuemax="100">
+
+            <div class="progress-bar"
+                 style="width: {{ completion_rate }}%;">
+            </div>
+
+        </div>
+
+        <p class="text-muted mt-3 mb-0">
+
+            {{ checked_assignments }} out of
+            {{ total_assignments }} assignments checked.
+
+        </p>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="dashboard-card mt-4">
+
+        <h5 class="section-title mb-4">
+            Quick Actions
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+
+                <a href="/studentslist/"
+                   class="quick-action">
+
+                    <i class="bi bi-people"></i>
+                    Student List
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="/assignmentlist/"
+                   class="quick-action">
+
+                    <i class="bi bi-journal-text"></i>
+                    Assignment List
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="/pendinglist/"
+                   class="quick-action">
+
+                    <i class="bi bi-clock"></i>
+                    Pending List
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="/solutionlist/"
+                   class="quick-action">
+
+                    <i class="bi bi-file-earmark-check"></i>
+                    Solution List
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Assignments -->
+
+    <div class="dashboard-card mt-4">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-3">
+
+            <h5 class="section-title mb-0">
+                Recent Assignments
+            </h5>
+
+            <a href="/assignmentlist/"
+               class="btn btn-outline-primary btn-sm">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Assignment No.</th>
+                        <th>Title</th>
+                        <th>Student Email</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for x in recent_assignments %}
+
+                    <tr>
+
+                        <td>{{ x.assignmentno }}</td>
+
+                        <td>{{ x.assigntitle }}</td>
+
+                        <td>{{ x.emailid }}</td>
+
+                        <td>
+                            {{ x.submitdate|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            {% if x.status1|lower == "checked" %}
+
+                            <span class="badge bg-success">
+                                Checked
+                            </span>
+
+                            {% elif x.status1|lower == "pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ x.status1|title }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5" class="text-center text-muted">
+
+                            No assignments available
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </section>
+
 {% endblock %}
